@@ -1,0 +1,14 @@
+list of known bugs:
+
+can't change color of buttons
+
+horizontal scroll bar broken
+
+num institutions/num techs
+
+loading files by argument
+
+only works on windows
+
+can't mix objects on graph
+ -> Remove Display objects and merge back into GUI class. Add/remove the graphs (or the frame) to the schtuff list directly. Modify on-demand. Will add some boiler plate but it's better than the mess I've made of this

@@ -75,9 +75,9 @@ class SaveFile():
                     i += 1
                 elif save_lines[i][:len("\t\t\t\tscore_rating=")] == "\t\t\t\tscore_rating=":
                     #print(save_lines[i+1].split("=")[-1], end="") # for testing
-                    self.countries[-1].adm_score = float(save_lines[i+1].split("=")[-1][:-1])
-                    self.countries[-1].dip_score = float(save_lines[i+2].split("=")[-1][:-1])
                     try: # idk why but this has errors
+                        self.countries[-1].adm_score = float(save_lines[i+1].split("=")[-1][:-1])
+                        self.countries[-1].dip_score = float(save_lines[i+2].split("=")[-1][:-1])
                         self.countries[-1].mil_score = float(save_lines[i+3].split("=")[-1][:-1])
                     except:
                         pass
@@ -210,8 +210,9 @@ class SaveFile():
                                     bucket = buk
                                 elif save_lines[i][5:-3] == "":
                                     pass
-                            if bucket == None: # ends the account if this bucket wasn't found
-                                break
+                            if bucket == None: # creates a new bucket if it doesn't already exist
+                                self.locations[-1].population_buckets.append(Bucket(save_lines[i][5:-3]))
+                                bucket = self.locations[-1].population_buckets[-1]
                             
                             # grabs the data for a bucket
                             while not save_lines[i][:len("\t\t\t\t\t}")] == "\t\t\t\t\t}":
@@ -382,7 +383,7 @@ class SaveFile():
         output.close()
 
     # finds historic world gdp
-    def historic_world_gdp(self):
+    def historic_gdp(self):
         output = self.countries[3].historical_tax_base
         for country in self.countries[4:]:
             for i in range(len(country.historical_tax_base)):
@@ -393,7 +394,7 @@ class SaveFile():
         return output
     
     # finds historic world population
-    def historic_world_population(self):
+    def historic_population(self):
         output = self.countries[3].historical_population
         for country in self.countries[4:]:
             for i in range(len(output)):
@@ -404,7 +405,7 @@ class SaveFile():
         return output
     
     # finds historic world gdp per capita
-    def historic_world_gdp_per_capita(self):
+    def historic_gdp_per_capita(self):
         pop = self.historic_world_population()
         gdp = self.historic_world_gdp()
         return [gdp[i]/pop[i] for i in range(len(gdp))]

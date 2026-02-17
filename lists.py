@@ -60,6 +60,7 @@ cmh = [
     Column("Max Sailors", "max_sailors", lambda x: f"{int(x*1000):,}"),
     Column("Monthly Sailors", "monthly_sailors", lambda x: f"{int(x*1000):,}")
 ]
+
 # list of location info
 lgh = [
     Column("Name", "name"),

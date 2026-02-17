@@ -29,7 +29,9 @@ class GUI():
         windll.shell32.SetCurrentProcessExplicitAppUserModelID("DiePie.Eu5SaveAnalyzer")
         self.win = tk.Tk()
         self.win.title("DiePie's eu5 save analyzer")
-        self.win.iconbitmap("C:\\Program Files (x86)\\Steam\\steam\\games\\9892e9cfeb0e3c4693069bfabfd10b5a59f38e3a.ico")
+        try: # so it doesn't break on someone else's computer
+            self.win.iconbitmap("C:\\Program Files (x86)\\Steam\\steam\\games\\9892e9cfeb0e3c4693069bfabfd10b5a59f38e3a.ico")
+        except: pass
         self.win.maxsize(int(self.win.winfo_screenwidth()), int(self.win.winfo_screenheight()))
         self.win.geometry("900x600")
 
@@ -185,9 +187,9 @@ class GUI():
             self.curr = ttk.Notebook(self.holder_frame)
 
             # creates all the panels for the world
-            self.schtuff.append(Graph(self.curr, [self.earth], SaveFile.historic_world_gdp, "World GDP Over Time"))
-            self.schtuff.append(Graph(self.curr, [self.earth], SaveFile.historic_world_population, "World Population Over Time"))
-            self.schtuff.append(Graph(self.curr, [self.earth], SaveFile.historic_world_gdp_per_capita, "World GDP per 1000 people, Over Time"))
+            self.schtuff.append(Graph(self.curr, [self.earth], SaveFile.historic_gdp, "World GDP Over Time"))
+            self.schtuff.append(Graph(self.curr, [self.earth], SaveFile.historic_population, "World Population Over Time"))
+            self.schtuff.append(Graph(self.curr, [self.earth], SaveFile.historic_gdp_per_capita, "World GDP per 1000 people, Over Time"))
 
             self.curr.pack(fill=tk.BOTH, expand=True)
         else: self.buttonPress()
